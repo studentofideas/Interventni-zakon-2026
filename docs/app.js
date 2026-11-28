@@ -88,6 +88,7 @@ function calcPayslip(bruto, cap = null, ol = 462.66) {
 const salaryRange = document.getElementById('salaryRange');
 const salaryVal = document.getElementById('salaryVal');
 const salaryResults = document.getElementById('salaryResults');
+const salaryAltCompare = document.getElementById('salaryAltCompare');
 
 function renderSalary() {
   const b = Number(salaryRange.value);
@@ -135,6 +136,9 @@ function renderSalary() {
       `
       }
     </div>
+  `;
+
+  salaryAltCompare.innerHTML = `
     <div class="alt-compare-box">
       <h4>Alternativa za enak proračunski znesek (265 mio €) pri plači ${fmtEur(b)} bruto</h4>
       <div class="alt-cards">
