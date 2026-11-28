@@ -15,7 +15,10 @@ Novela **ZZDej-N (2025)** je skušala strogo ločiti javno in zasebno zdravstvo 
 - **Podjemne pogodbe (spremenjeni 53.c člen ZZDej):**
   - Javni zavodi lahko sklepajo podjemne pogodbe z zunanjimi zdravstvenimi delavci (za največ 12 mesecev, ob analizi stroškovne upravičenosti), če storitev ni mogoče opraviti z rednim kadrom; z lastnimi zaposlenimi pa le za državne presejalne/posebne programe in tržno dejavnost.
   - Javni zavodi se lahko pogodbeno dogovarjajo tudi z drugimi izvajalci (zadnji odstavek 53.c člena).
-- **Črtanje omejitev za koncesionarje in podaljšanje rokov (27.–32., 35.–36. in 47. člen ZIURS):**
+- **Ukinitev nepridobitnosti in ponovno prosto razpolaganje z dobički koncesionarjev (27. člen ZIURS → 3. člen ZZDej):**
+  - Novela ZZDej-N (2025) je določila, da morajo koncesionarji v okviru javne mreže delovati nepridobitno in morebiten presežek prihodkov iz javne blagajne ZZZS v celoti vrniti v dejavnost (oprema, prostori, plače, izobraževanje).
+  - **27. člen ZIURS** iz drugega odstavka 3. člena ZZDej črta besedilo *»in koncesionarji v okviru koncesijske dejavnosti,«* in *»oziroma koncesionar«* — s čimer koncesionarjem **ponovno omogoča prosto razpolaganje z dobički (izplačevanje dividend lastnikom)**, čeprav je Ustavno sodišče RS sredi leta 2026 potrdilo, da zahteva po nepridobitnosti **ni protiustavna**.
+- **Črtanje drugih omejitev za koncesionarje in podaljšanje rokov (28.–32., 35.–36. in 47. člen ZIURS):**
   - Črta se več določb iz novele ZZDej-N (3., 3.a, 5., 29., 42., 44.f člen) in ZDIUPZ (del 7. člena in 32. člen).
   - Roki za predložitev dokazil, verifikacijo prostorov/opreme (24 do 42 mesecev) in uskladitev koncesionarjev (24 mesecev od ZZDej-N) se občutno podaljšajo.
 
