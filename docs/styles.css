@@ -568,8 +568,8 @@ h1, h2, h3 {
   margin: 8px 0 0;
   padding-left: 18px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 20px;
 }
 
 .alt-diffs strong {
@@ -711,6 +711,77 @@ h1, h2, h3 {
 
 .badge-warn { background: var(--danger-soft); color: var(--danger); }
 .badge-info { background: var(--accent-soft); color: var(--accent); }
+
+/* Sankey diagram */
+.sankey-card {
+  margin-top: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.sankey-head h3 {
+  font-size: 1.28rem;
+  margin-bottom: 4px;
+}
+
+.sankey-wrap {
+  margin-top: 16px;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sankey-svg {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  display: block;
+}
+
+.sankey-link {
+  fill: none;
+  stroke-opacity: 0.32;
+  transition: stroke-opacity 0.18s ease;
+  cursor: pointer;
+}
+
+.sankey-link.active {
+  stroke-opacity: 0.78;
+}
+
+.sankey-link.dim {
+  stroke-opacity: 0.08;
+}
+
+.sankey-node {
+  cursor: pointer;
+  transition: opacity 0.18s ease;
+}
+
+.sankey-node.dim {
+  opacity: 0.35;
+}
+
+.sankey-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.sankey-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  fill: var(--ink-muted);
+}
+
+.sankey-note {
+  margin: 12px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
 
 /* Measures */
 .measures-grid {

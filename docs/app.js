@@ -154,14 +154,13 @@ function renderSalary() {
         </div>
       </div>
       <div class="alt-diffs">
-        <strong>4 ključne razlike:</strong>
+        <strong>3 ključne razlike:</strong>
         <ul>
-          <li><strong>ZPIZ in ZZZS vs. dohodnina:</strong> Kapica prazni pokojninsko in zdravstveno blagajno; olajšava zniža le dohodnino (proračun in občine, ki prejmejo 54 % dohodnine).</li>
-          <li><strong>Kdo dobi korist:</strong> Pri olajšavi gre 100 % prihranka delavcu v neto plačo; pri kapici ~60 % prihranka prejme delodajalec (nižji Bruto II).</li>
+          <li><strong>ZPIZ in ZZZS vs. dohodnina:</strong> Kapica zmanjšuje prihodke pokojninske in zdravstvene blagajne; olajšava zniža le dohodnino (proračun in občine, ki prejmejo 54 % dohodnine).</li>
+          <li><strong>Kdo dobi korist:</strong> Pri olajšavi gre 100 % prihranka delavcu v neto plačo (za vseh 100 % zaposlenih); pri kapici ~60 % prihranka prejme delodajalec, ukrep pa zajame le zgornjih ~1,2 % plač.</li>
           <li><strong>Učinek na potrošnjo:</strong> Zaposleni z nižjimi in povprečnimi plačami dodaten neto dohodek takoj porabijo doma (večji povratni učinek prek DDV).</li>
-          <li><strong>Koga ukrep zajame:</strong> Kapica pomaga le zgornjim ~1,2 % plač (nad 7.500 € bruto); dvig olajšave pa razbremeni vseh 100 % zaposlenih.</li>
         </ul>
-        <p style="margin:10px 0 0;font-size:0.8rem"><strong>Skupna točka:</strong> Oba ukrepa brez nadomestnega vira (npr. davka na investicijske nepremičnine) ustvarita 265 mio € javnofinančnega izpada.</p>
+        <p style="margin:10px 0 0;font-size:0.8rem"><strong>Skupna točka:</strong> Oba ukrepa predstavljata 265 mio € neposrednega javnofinančnega izpada na letni ravni.</p>
       </div>
     </div>
   `;
@@ -229,20 +228,45 @@ function renderNorm() {
 
   const { zpzrTax, ziursTax, zpzrBase, ziursBase } = calcNorm(rev, type);
   const taxSave = zpzrTax - ziursTax;
+  const zpzrExp = rev - zpzrBase;
+  const ziursExp = rev - ziursBase;
 
+  let rowsHtml = `
+    <div class="flow-row"><span>Priznani normirani odhodki</span><span>${fmtEur(zpzrExp)} → <strong>${fmtEur(ziursExp)}</strong></span></div>
+    <div class="flow-row"><span>Davčna osnova (dobiček)</span><span>${fmtEur(zpzrBase)} → <strong>${fmtEur(ziursBase)}</strong></span></div>
+  `;
   let extraNote = '';
-  if (type === 'polni' && rev <= 17783) {
-    extraNote = `Pri prihodkih pod letno minimalno plačo (17.783 €) omogoča ZIURS (145.a člen) za <strong>24 mesecev</strong> znižanje socialnih prispevkov s ~693 € na <strong>~307 €/mes</strong> (vendar ob nižji pokojninski in bolniški osnovi).`;
-  } else if (type === 'polni') {
-    const cNow = spSteadyContrib(zpzrBase);
-    const cZiurs = spSteadyContrib(ziursBase);
+
+  if (type === 'polni') {
+    const cNow = rev <= 17783 ? 693.01 * 12 : spSteadyContrib(zpzrBase);
+    const cZiurs = rev <= 17783 ? 307.07 * 12 : spSteadyContrib(ziursBase);
     const cSave = cNow - cZiurs;
-    extraNote =
-      cSave > 100
-        ? `<strong>Skriti drugi učinek:</strong> zaradi nižje davčne osnove v naslednjem letu padejo tudi letni socialni prispevki (s ~${fmtEur(cNow)} na ~${fmtEur(cZiurs)}, tj. <strong>dodatnih ${fmtEur(cSave)} prihranka</strong>), kar pa zniža tudi prihodnjo pokojnino.`
-        : `Pri teh prihodkih plačujete minimalne socialne prispevke (~693 €/mes). Za polnega normiranca do 60.000 € pri dohodnini ZIURS ne prinese spremembe.`;
+    const netNow = rev - zpzrTax - cNow;
+    const netZiurs = rev - ziursTax - cZiurs;
+    const totalSave = netZiurs - netNow;
+
+    rowsHtml += `
+      <div class="flow-row"><span>Letni socialni prispevki (ocena)</span><span>${fmtEur(cNow)} → <strong>${fmtEur(cZiurs)}</strong></span></div>
+      <div class="flow-row"><span>Ostane letno (pred posl. stroški)</span><strong style="color:var(--pro)">${fmtEur(netNow)} → ${fmtEur(netZiurs)} (${totalSave >= 0 ? '+' : ''}${fmtEur(totalSave)})</strong></div>
+    `;
+
+    if (rev <= 17783) {
+      extraNote = `Pri prihodkih pod letno minimalno plačo (17.783 €) omogoča ZIURS (145.a člen) enkrat za <strong>24 mesecev</strong> znižanje socialnih prispevkov s ~693 € na <strong>~307 €/mes</strong> (prihranek ~4.630 €/leto). <strong>Pozor:</strong> za razliko od obstoječe 50 %/30 % oprostitve za prve začetnike ta ukrep zniža tudi vašo pokojninsko in bolniško osnovo.`;
+    } else if (rev <= 60000) {
+      extraNote = `Pri prihodkih med 17.783 € in 60.000 € se za polnega normiranca <strong>ne spremenita niti dohodnina (4 %) niti minimalni prispevki (~693 €/mes)</strong>. Edina praktična razlika ZIURS v tem razredu je <strong>lažji pogoj za status polnega normiranca</strong>: zadostuje 5 mesecev samozaposlitve v letu (namesto dosedanjih 9 mesecev), kar pomaga tistim, ki s.p. odprejo sredi leta.`;
+    } else {
+      extraNote = `Nad 60.000 € prihodkov prinese ZIURS <strong>dvojni prihranek</strong>: (1) bistveno nižjo dohodnino zaradi 80 % odhodkov do 100.000 € (in 70 %/40 % do 150.000 €), ter (2) zaradi nižjega davčnega dobička v naslednjem letu <strong>močno padejo tudi mesečni socialni prispevki</strong> (za ~${fmtEur(cSave)}/leto). <strong>Pozor:</strong> nižji prispevki hkrati pomenijo nižjo prihodnjo pokojnino in nižja bolniška nadomestila.`;
+    }
   } else {
-    extraNote = `Poleg nižje dohodnine ZIURS za popoldanski s.p. <strong>ukinja prispevek za dolgotrajno oskrbo</strong> in dviguje mejo za obstanek v sistemu s 50.000 € na <strong>70.000 €</strong>.`;
+    rowsHtml += `
+      <div class="flow-row"><span>Prispevek za dolgotrajno oskrbo (DO)</span><span>Plačuje se → <strong>Ukinjeno (0 €)</strong></span></div>
+      <div class="flow-row"><span>Skupni davčni prihranek na leto</span><strong style="color:var(--pro)">+${fmtEur(taxSave)}/leto (+ prihranek pri DO)</strong></div>
+    `;
+    if (rev <= 12500) {
+      extraNote = `Do 12.500 € letnih prihodkov je davek enak kot danes (4 %), vendar ZIURS popoldanskim s.p. <strong>ukinja prispevek za dolgotrajno oskrbo</strong>.`;
+    } else {
+      extraNote = `Nad 12.500 € se pri popoldanskem s.p. močno pozna dvig 80 % normiranih odhodkov (z 12.500 € na 50.000 €) ter dvig meje za obstanek v sistemu s 50.000 € na <strong>70.000 €</strong>. Poleg prihranka pri dohodnini se ukine še prispevek za dolgotrajno oskrbo.`;
+    }
   }
 
   const outOfZpzr = (type === 'polni' && rev > 120000) || (type === 'popoldanski' && rev > 50000);
@@ -262,7 +286,8 @@ function renderNorm() {
     </div>
     <div class="flow-box">
       <h4>Kaj to pomeni v praksi?</h4>
-      <p style="margin:0;color:var(--ink-muted)">${extraNote}</p>
+      ${rowsHtml}
+      <p style="margin:10px 0 0;color:var(--ink-muted)">${extraNote}</p>
     </div>
   `;
 }
@@ -493,6 +518,180 @@ document.querySelectorAll('#fundFilters .filter-btn').forEach((btn) =>
 renderBudget();
 
 // ======================================================
+// 2B. PURE SVG SANKEY DIAGRAM (1.195 mio € -> 4 BLAGAJNE)
+// ======================================================
+function renderSankey() {
+  const wrap = document.getElementById('sankeyWrap');
+  if (!wrap) return;
+
+  const sources = [
+    { id: 'kapica', label: 'Socialna kapica (nad 7.500 €)', val: 265, color: '#be123c' },
+    { id: 'pok100', label: '100 % pokojnina ob delu', val: 257, color: '#e11d48' },
+    { id: 'ddv_en', label: 'DDV energenti (začasno)', val: 183, color: '#1d4ed8' },
+    { id: 'ddv_hr', label: 'DDV osnovna živila (5 %)', val: 159, color: '#2563eb' },
+    { id: 'mali_sp', label: 'Mali s.p. in kmetje (145.a)', val: 132, color: '#d97706' },
+    { id: 'do_uk', label: 'Dolgotrajna oskrba (upok., pop.)', val: 81, color: '#0f766e' },
+    { id: 'norm', label: 'Normirani s.p.', val: 79, color: '#3b82f6' },
+    { id: 'najem', label: 'Najemnine (15 % / 5 %)', val: 40, color: '#60a5fa' },
+  ];
+
+  const targets = [
+    { id: 'zpiz', label: 'ZPIZ (pokojnine)', color: '#be123c' },
+    { id: 'proracun', label: 'Državni proračun & občine', color: '#1d4ed8' },
+    { id: 'zzzs', label: 'ZZZS (zdravstvo)', color: '#d97706' },
+    { id: 'do', label: 'Blagajna DO (ZZZS)', color: '#0f766e' },
+  ];
+
+  // Flows summing cleanly to 1,196 mio EUR (rounded Fiskalni svet components)
+  const links = [
+    { s: 'kapica', t: 'zpiz', val: 161, color: '#be123c' },
+    { s: 'kapica', t: 'zzzs', val: 91, color: '#d97706' },
+    { s: 'kapica', t: 'do', val: 13, color: '#0f766e' },
+    { s: 'pok100', t: 'zpiz', val: 257, color: '#e11d48' },
+    { s: 'ddv_en', t: 'proracun', val: 183, color: '#1d4ed8' },
+    { s: 'ddv_hr', t: 'proracun', val: 159, color: '#2563eb' },
+    { s: 'mali_sp', t: 'zpiz', val: 80, color: '#be123c' },
+    { s: 'mali_sp', t: 'zzzs', val: 45, color: '#d97706' },
+    { s: 'mali_sp', t: 'do', val: 7, color: '#0f766e' },
+    { s: 'do_uk', t: 'do', val: 81, color: '#0f766e' },
+    { s: 'norm', t: 'proracun', val: 79, color: '#3b82f6' },
+    { s: 'najem', t: 'proracun', val: 40, color: '#60a5fa' },
+  ];
+
+  const W = 940;
+  const H = 430;
+  const padTop = 18;
+  const padBottom = 18;
+  const nodeW = 16;
+  const leftX = 248;
+  const rightX = W - 248 - nodeW;
+  const totalVal = sources.reduce((a, b) => a + b.val, 0);
+  const gapL = 10;
+  const gapR = 22;
+  const scale = (H - padTop - padBottom - gapL * (sources.length - 1)) / totalVal;
+
+  // Position left nodes
+  let yL = padTop;
+  const sMap = {};
+  sources.forEach((s) => {
+    const h = Math.max(8, s.val * scale);
+    sMap[s.id] = { ...s, x: leftX, y: yL, h, outY: yL };
+    yL += h + gapL;
+  });
+
+  // Compute target totals & position right nodes
+  const tTotals = {};
+  links.forEach((l) => (tTotals[l.t] = (tTotals[l.t] || 0) + l.val));
+  const totalRHeight =
+    targets.reduce((a, t) => a + tTotals[t.id] * scale, 0) + gapR * (targets.length - 1);
+  let yR = padTop + Math.max(0, (H - padTop - padBottom - totalRHeight) / 2);
+  const tMap = {};
+  targets.forEach((t) => {
+    const val = tTotals[t.id] || 0;
+    const h = Math.max(12, val * scale);
+    tMap[t.id] = { ...t, val, x: rightX, y: yR, h, inY: yR };
+    yR += h + gapR;
+  });
+
+  const pathsHtml = links
+    .map((l, idx) => {
+      const sn = sMap[l.s];
+      const tn = tMap[l.t];
+      const lw = Math.max(2, l.val * scale);
+      const y1 = sn.outY + lw / 2;
+      const y2 = tn.inY + lw / 2;
+      sn.outY += lw;
+      tn.inY += lw;
+      const x1 = sn.x + nodeW;
+      const x2 = tn.x;
+      const cx = (x1 + x2) / 2;
+      const d = `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`;
+      return `<path class="sankey-link" data-s="${l.s}" data-t="${l.t}" d="${d}" stroke="${l.color}" stroke-width="${lw.toFixed(1)}"><title>${sn.label} → ${tn.label}: ${l.val} mio €</title></path>`;
+    })
+    .join('');
+
+  const leftNodesHtml = sources
+    .map((s) => {
+      const n = sMap[s.id];
+      const midY = n.y + n.h / 2;
+      return `
+        <g class="sankey-node" data-node="${s.id}">
+          <rect x="${n.x}" y="${n.y}" width="${nodeW}" height="${n.h}" rx="3" fill="${n.color}" />
+          <text class="sankey-label" x="${n.x - 10}" y="${midY - 2}" text-anchor="end">${s.label}</text>
+          <text class="sankey-sub" x="${n.x - 10}" y="${midY + 12}" text-anchor="end">${s.val} mio €</text>
+        </g>
+      `;
+    })
+    .join('');
+
+  const rightNodesHtml = targets
+    .map((t) => {
+      const n = tMap[t.id];
+      const midY = n.y + n.h / 2;
+      const pct = Math.round((n.val / totalVal) * 100);
+      return `
+        <g class="sankey-node" data-node="${t.id}">
+          <rect x="${n.x}" y="${n.y}" width="${nodeW}" height="${n.h}" rx="3" fill="${n.color}" />
+          <text class="sankey-label" x="${n.x + nodeW + 10}" y="${midY - 2}" text-anchor="start">${t.label}</text>
+          <text class="sankey-sub" x="${n.x + nodeW + 10}" y="${midY + 12}" text-anchor="start">~${n.val} mio € (${pct} %)</text>
+        </g>
+      `;
+    })
+    .join('');
+
+  wrap.innerHTML = `
+    <svg class="sankey-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tok izpada prihodkov iz 8 ukrepov ZIURS v 4 javne blagajne">
+      ${pathsHtml}
+      ${leftNodesHtml}
+      ${rightNodesHtml}
+    </svg>
+  `;
+
+  // Interactive hover highlighting
+  const allLinks = wrap.querySelectorAll('.sankey-link');
+  const allNodes = wrap.querySelectorAll('.sankey-node');
+
+  const clearHighlight = () => {
+    allLinks.forEach((p) => p.classList.remove('active', 'dim'));
+    allNodes.forEach((n) => n.classList.remove('dim'));
+  };
+
+  allNodes.forEach((node) => {
+    const id = node.dataset.node;
+    node.addEventListener('mouseenter', () => {
+      const connected = new Set([id]);
+      allLinks.forEach((p) => {
+        const match = p.dataset.s === id || p.dataset.t === id;
+        p.classList.toggle('active', match);
+        p.classList.toggle('dim', !match);
+        if (match) {
+          connected.add(p.dataset.s);
+          connected.add(p.dataset.t);
+        }
+      });
+      allNodes.forEach((n) => n.classList.toggle('dim', !connected.has(n.dataset.node)));
+    });
+    node.addEventListener('mouseleave', clearHighlight);
+  });
+
+  allLinks.forEach((p) => {
+    p.addEventListener('mouseenter', () => {
+      allLinks.forEach((o) => {
+        o.classList.toggle('active', o === p);
+        o.classList.toggle('dim', o !== p);
+      });
+      allNodes.forEach((n) => {
+        const keep = n.dataset.node === p.dataset.s || n.dataset.node === p.dataset.t;
+        n.classList.toggle('dim', !keep);
+      });
+    });
+    p.addEventListener('mouseleave', clearHighlight);
+  });
+}
+
+renderSankey();
+
+// ======================================================
 // 3. ALL MEASURES CARDS
 // ======================================================
 const measures = [
@@ -507,7 +706,7 @@ const measures = [
     trap: 'Zaposleni s plačo med 3.000 € in 7.500 € bruto s to kapico ne dobijo 0 €.',
     details: [
       '<strong>Kako deluje v praksi:</strong> Pri plači 10.000 € bruto (2.500 € nad kapico) se prispevki delavca znižajo za 577,50 €, delodajalca pa za 427,50 € (skupaj 1.005 € manj za ZPIZ/ZZZS). Ker se delavcu za 577,50 € poveča osnova za dohodnino v 50 % razredu, dobi <strong>+288,75 € več neto plače</strong>, proračun pa +288,75 € več dohodnine.',
-      '<strong>Širša slika:</strong> Avstrija in Nemčija imata kapico sistemsko vgrajeno že desetletja in jo pokrivata z drugimi davki. Ekonomisti kot pravičnejšo alternativo za Slovenijo pogosto predlagajo dvig splošne olajšave in razbremenitev srednjega razreda (2.500–7.000 € bruto), pokrito z davkom na investicijske nepremičnine.',
+      '<strong>Širša slika:</strong> Avstrija in Nemčija imata kapico sistemsko vgrajeno že desetletja. Ekonomisti kot širšo alternativo za Slovenijo pogosto izpostavljajo dvig splošne olajšave, ki razbremeni vse zaposlene (tudi srednji razred med 2.500 € in 7.500 € bruto) in ne posega v ZPIZ ter ZZZS.',
     ],
   },
   {
