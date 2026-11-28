@@ -149,27 +149,43 @@ export default {
       }
       contents.push({ role: 'user', parts: [{ text: message }] });
 
-      // Try current free-tier Flash-Lite model, with fallback model
-      const models = ['gemini-2.5-flash-lite', 'gemini-2.0-flash-lite'];
+      // Try current late-2026 free-tier Flash-Lite models with fallbacks
+      const models = [
+        'gemini-3.5-flash-lite',
+        'gemini-3.1-flash-lite',
+        'gemini-2.5-flash-lite',
+        'gemini-2.5-flash',
+      ];
+      const errors = [];
       for (const model of models) {
         try {
           const res = await callGemini(apiKey, model, contents);
           if (res.ok) {
             const data = await res.json();
-            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+            const parts = data?.candidates?.[0]?.content?.parts || [];
+            const reply = parts
+              .filter((p) => !p.thought && typeof p.text === 'string')
+              .map((p) => p.text)
+              .join('')
+              .trim();
             if (reply) {
               return jsonRes({ reply, source: 'gemini', model });
             }
+            errors.push(`${model}:empty`);
+          } else {
+            let errMsg = '';
+            try {
+              const errData = await res.json();
+              errMsg = errData?.error?.status || errData?.error?.message?.slice(0, 80) || '';
+            } catch {}
+            errors.push(`${model}:${res.status}:${errMsg}`);
           }
-          if (res.status === 429) {
-            continue;
-          }
-        } catch {
-          continue;
+        } catch (e) {
+          errors.push(`${model}:fetch_err`);
         }
       }
 
-      return jsonRes({ fallback: true, reason: 'quota_or_unavailable' }, 200);
+      return jsonRes({ fallback: true, reason: 'quota_or_unavailable', detail: errors.join(' | ') }, 200);
     }
 
     // Serve static files from ./docs
