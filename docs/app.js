@@ -577,13 +577,13 @@ function renderSankey() {
     { s: 'najem', t: 'proracun', val: 40, color: '#60a5fa' },
   ];
 
-  const W = 580;
-  const H = 540;
+  const W = 560;
+  const H = 530;
   const padTop = 10;
   const padBottom = 10;
-  const nodeW = 15;
-  const leftX = 138;
-  const rightX = W - 140 - nodeW;
+  const nodeW = 14;
+  const leftX = 132;
+  const rightX = W - 134 - nodeW;
   const totalVal = sources.reduce((a, b) => a + b.val, 0);
   const gapL = 18;
   const gapR = 26;
