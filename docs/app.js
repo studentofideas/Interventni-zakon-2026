@@ -90,8 +90,25 @@ const salaryVal = document.getElementById('salaryVal');
 const salaryResults = document.getElementById('salaryResults');
 const salaryAltCompare = document.getElementById('salaryAltCompare');
 
-function renderSalary() {
-  const b = Number(salaryRange.value);
+const SAL_MIN = 1482;
+const SAL_MAX = 16000;
+
+function sliderToSalary(t) {
+  const raw = SAL_MIN * Math.pow(SAL_MAX / SAL_MIN, t / 1000);
+  if (t <= 0) return SAL_MIN;
+  if (t >= 1000) return SAL_MAX;
+  if (raw < 4000) return Math.round(raw / 25) * 25;
+  if (raw < 8000) return Math.round(raw / 50) * 50;
+  return Math.round(raw / 100) * 100;
+}
+
+function salaryToSlider(sal) {
+  const clamped = Math.max(SAL_MIN, Math.min(SAL_MAX, sal));
+  return Math.round((Math.log(clamped / SAL_MIN) / Math.log(SAL_MAX / SAL_MIN)) * 1000);
+}
+
+function renderSalary(exactBruto = null) {
+  const b = exactBruto !== null ? exactBruto : sliderToSalary(Number(salaryRange.value));
   salaryVal.textContent = fmtEur(b);
   const now = calcPayslip(b, null);
   const ziurs = calcPayslip(b, 7500);
@@ -166,14 +183,16 @@ function renderSalary() {
   `;
 }
 
-salaryRange.addEventListener('input', renderSalary);
+salaryRange.addEventListener('input', () => renderSalary());
 document.querySelectorAll('[data-salary]').forEach((btn) =>
   btn.addEventListener('click', () => {
-    salaryRange.value = btn.dataset.salary;
-    renderSalary();
+    const targetSal = Number(btn.dataset.salary);
+    salaryRange.value = salaryToSlider(targetSal);
+    renderSalary(targetSal);
   })
 );
-renderSalary();
+salaryRange.value = salaryToSlider(2711);
+renderSalary(2711);
 
 // ======================================================
 // TAB 2: NORMIRANCI (ZPZR 2026 vs ZIURS)
