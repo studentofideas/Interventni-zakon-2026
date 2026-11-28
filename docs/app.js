@@ -525,21 +525,21 @@ function renderSankey() {
   if (!wrap) return;
 
   const sources = [
-    { id: 'kapica', label: 'Socialna kapica (nad 7.500 €)', val: 265, color: '#be123c' },
-    { id: 'pok100', label: '100 % pokojnina ob delu', val: 257, color: '#e11d48' },
-    { id: 'ddv_en', label: 'DDV energenti (začasno)', val: 183, color: '#1d4ed8' },
-    { id: 'ddv_hr', label: 'DDV osnovna živila (5 %)', val: 159, color: '#2563eb' },
-    { id: 'mali_sp', label: 'Mali s.p. in kmetje (145.a)', val: 132, color: '#d97706' },
-    { id: 'do_uk', label: 'Dolgotrajna oskrba (upok., pop.)', val: 81, color: '#0f766e' },
+    { id: 'kapica', label: 'Socialna kapica', val: 265, color: '#be123c' },
+    { id: 'pok100', label: '100 % pokojnina', val: 257, color: '#e11d48' },
+    { id: 'ddv_en', label: 'DDV energenti', val: 183, color: '#1d4ed8' },
+    { id: 'ddv_hr', label: 'DDV osnovna živila', val: 159, color: '#2563eb' },
+    { id: 'mali_sp', label: 'Mali s.p. in kmetje', val: 132, color: '#d97706' },
+    { id: 'do_uk', label: 'Dolgotrajna oskrba', val: 81, color: '#0f766e' },
     { id: 'norm', label: 'Normirani s.p.', val: 79, color: '#3b82f6' },
-    { id: 'najem', label: 'Najemnine (15 % / 5 %)', val: 40, color: '#60a5fa' },
+    { id: 'najem', label: 'Najemnine', val: 40, color: '#60a5fa' },
   ];
 
   const targets = [
     { id: 'zpiz', label: 'ZPIZ (pokojnine)', color: '#be123c' },
-    { id: 'proracun', label: 'Državni proračun & občine', color: '#1d4ed8' },
+    { id: 'proracun', label: 'Proračun & občine', color: '#1d4ed8' },
     { id: 'zzzs', label: 'ZZZS (zdravstvo)', color: '#d97706' },
-    { id: 'do', label: 'Blagajna DO (ZZZS)', color: '#0f766e' },
+    { id: 'do', label: 'Blagajna DO', color: '#0f766e' },
   ];
 
   // Flows summing cleanly to 1,196 mio EUR (rounded Fiskalni svet components)
@@ -558,13 +558,13 @@ function renderSankey() {
     { s: 'najem', t: 'proracun', val: 40, color: '#60a5fa' },
   ];
 
-  const W = 940;
-  const H = 430;
-  const padTop = 18;
-  const padBottom = 18;
-  const nodeW = 16;
-  const leftX = 248;
-  const rightX = W - 248 - nodeW;
+  const W = 620;
+  const H = 450;
+  const padTop = 16;
+  const padBottom = 16;
+  const nodeW = 14;
+  const leftX = 148;
+  const rightX = W - 148 - nodeW;
   const totalVal = sources.reduce((a, b) => a + b.val, 0);
   const gapL = 10;
   const gapR = 22;

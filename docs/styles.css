@@ -612,6 +612,14 @@ h1, h2, h3 {
   align-items: start;
 }
 
+/* Budget charts side-by-side */
+.budget-charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
 .budget-bars {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -620,7 +628,8 @@ h1, h2, h3 {
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  justify-content: space-between;
+  gap: 14px;
 }
 
 .budget-legend {
@@ -724,28 +733,31 @@ h1, h2, h3 {
 
 /* Sankey diagram */
 .sankey-card {
-  margin-top: 28px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 24px;
   box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .sankey-head h3 {
-  font-size: 1.28rem;
+  font-size: 1.2rem;
   margin-bottom: 4px;
 }
 
 .sankey-wrap {
-  margin-top: 16px;
+  margin-top: 12px;
   width: 100%;
-  overflow-x: auto;
+  flex: 1;
+  display: flex;
+  align-items: center;
 }
 
 .sankey-svg {
   width: 100%;
-  min-width: 720px;
   height: auto;
   display: block;
 }
@@ -1097,6 +1109,12 @@ h1, h2, h3 {
 }
 
 /* Responsive */
+@media (max-width: 980px) {
+  .budget-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 900px) {
   .hero-grid, .two-col, .calc-panel, .budget-grid, .compass-cols, .sources-grid, .compare-box-row {
     grid-template-columns: 1fr;
