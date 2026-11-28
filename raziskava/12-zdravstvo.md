@@ -19,9 +19,19 @@ Novela **ZZDej-N (2025)** je skušala strogo ločiti javno in zasebno zdravstvo 
   - Črta se več določb iz novele ZZDej-N (3., 3.a, 5., 29., 42., 44.f člen) in ZDIUPZ (del 7. člena in 32. člen).
   - Roki za predložitev dokazil, verifikacijo prostorov/opreme (24 do 42 mesecev) in uskladitev koncesionarjev (24 mesecev od ZZDej-N) se občutno podaljšajo.
 
-### Vpliv na paciente — dve plati medalje
-- **Argument ZA:** Preprečuje nenaden odhod dela specialistov iz javnih bolnišnic (ki bi ob popolni prepovedi dela popoldne odšli v celoti v zasebni sektor), zmanjšuje birokratski šok za koncesionarje in ohranja kapacitete za opravljanje pregledov/posegov.
-- **Argument PROTI:** Ohranja sistemski konflikt interesov (t. i. »dvoživkarstvo«), kjer lahko isti zdravnik dopoldne dela v javni bolnišnici z dolgimi čakalnimi vrstami, popoldne pa iste paciente sprejema v zasebni/koncesijski ambulanti; hkrati oslabi nadzor nad porabo javnega denarja pri koncesionarjih.
+### Pravni kontekst: Odločba Ustavnega sodišča RS (U-I-79/25, UL RS 112/25)
+Za objektivno presojo je ključno ločiti **dva dela zdravstvenih sprememb v ZIURS**:
+1. **Kar je zahtevalo Ustavno sodišče (53.b člen):** Decembra 2025 je Ustavno sodišče razsodilo, da je bila preostra prepoved dodatnega dela zdravnikov izven javne mreže (53.b člen iz novele ZZDej-N) **protiustavna** (prekomeren poseg v svobodo dela in gospodarsko pobudo), ter DZ naložilo 1-letni rok za odpravo. Del ZIURS, ki ponovno ureja soglasja (do 8 ur/teden pod pogoji), torej **izvršuje odločbo Ustavnega sodišča**.
+2. **Kar gre preko odločbe Ustavnega sodišča (koncesionarji in s.p.):** Ustavno sodišče je hkrati izrecno potrdilo, da **omejitev dela zdravnikov kot s.p. v javni mreži (44.f in 53.c člen)** ter **nepridobitnost koncesionarjev** (namenska poraba presežkov iz javne blagajne) **nista protiustavni**. ZIURS pa črta tudi del teh ustavno potrjenih varovalk (3., 5., 42., 44.f člen ZZDej).
+
+### Mednarodne izkušnje (OECD & WHO: Avstrija, Nemčija, UK, Norveška)
+- **Avstrija in Nemčija (dovoljena dvojna praksa — *Wahlärzte*, *Chefarztbehandlung*):** Zadržuje specialiste v sistemu in ohranja visoke zmogljivosti, a vodi v **dvotirno zdravstvo** — v Avstriji ima že **~39 % prebivalcev** dodatno zasebno zdravstveno zavarovanje za hitrejši dostop, medtem ko javni zavarovanci čakajo bistveno dlje.
+- **Velika Britanija (NHS):** Dolge čakalne vrste v javnem sistemu ob hkratnem zasebnem delu istih specialistov; država tveganja poskuša omejevati s strogim nadzorom opravljenega javnega programa (*job planning*).
+- **Norveška (strogo omejena dvojna praksa v bolnišnicah):** Krajše in pravičnejše čakalne vrste, vendar model deluje le zato, ker ima Norveška **visoke osnovne plače v javnih bolnišnicah**, kar zmanjšuje motiv za beg v zasebni sektor.
+
+### Vpliv na paciente in javno blagajno ZZZS — dve plati medalje
+- **Argument ZA:** Odpravlja protiustavnost 53.b člena, preprečuje nenaden odhod dela specialistov iz javnih bolnišnic, zmanjšuje birokratski šok za koncesionarje in kratkoročno ohranja zmogljivosti.
+- **Argument PROTI:** Poleg odprave protiustavnosti rahlja tudi ustavno potrjene varovalke glede koncesionarjev in ohranja konflikt interesov (»dvoživke« → tveganje dvotirnega zdravstva po avstrijskem zgledu). Obenem ZZZS v istem zakonu doživi velik **izpad prihodkov** (socialna kapica, nižja osnova malih s.p., ukinitev DO za upokojence, omejitev regresnih zahtevkov), kar finančno slabi javno zdravstvo.
 
 ---
 
