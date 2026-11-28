@@ -689,10 +689,20 @@ h1, h2, h3 {
   box-shadow: var(--shadow);
 }
 
+.budget-side-full {
+  margin-bottom: 24px;
+}
+
 .compare-box {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.compare-box-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
 .compare-box p {
@@ -1088,7 +1098,7 @@ h1, h2, h3 {
 
 /* Responsive */
 @media (max-width: 900px) {
-  .hero-grid, .two-col, .calc-panel, .budget-grid, .compass-cols, .sources-grid {
+  .hero-grid, .two-col, .calc-panel, .budget-grid, .compass-cols, .sources-grid, .compare-box-row {
     grid-template-columns: 1fr;
   }
   .myths-grid {
