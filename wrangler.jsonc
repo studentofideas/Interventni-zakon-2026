@@ -2,6 +2,7 @@
   "name": "interventni-zakon-2026",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-28",
+  "keep_vars": true,
   "assets": {
     "directory": "./docs",
     "binding": "ASSETS"
