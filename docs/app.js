@@ -977,7 +977,7 @@ const intlCases = [
     country: 'Slovaška · 2025',
     title: 'Trajnih 5 % na hrano — a 23 % splošni DDV',
     text: 'Slovaška je trajno zaklenila osnovna živila pri 5 %, vendar je za ohranitev proračunske vzdržnosti hkrati dvignila splošno stopnjo DDV z 20 % na 23 % in ostalo hrano na 19 %.',
-    lesson: 'Nauk: Trajnega znižanja DDV resne države ne uvajajo brez nadomestnega vira.',
+    lesson: 'Nauk: Slovaška je trajno znižanje DDV na hrano uravnotežila z zvišanjem splošne stopnje, da bi preprečila povečanje proračunskega primanjkljaja.',
   },
   {
     country: 'Avstrija & Nemčija · 2026',
