@@ -494,6 +494,36 @@ h1, h2, h3 {
   font-weight: 700;
 }
 
+.alt-compare-box {
+  margin-top: 12px;
+  border: 1px solid #bfdbfe;
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 0.86rem;
+}
+
+.alt-compare-box h4 {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.alt-compare-box .flow-row {
+  border-bottom-color: #dbeafe;
+}
+
+.alt-compare-box .flow-row:last-of-type {
+  border-bottom: none;
+  font-weight: 400;
+}
+
+.alt-note {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
 /* Budget */
 .budget-toolbar {
   margin-bottom: 22px;
