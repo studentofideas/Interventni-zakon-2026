@@ -41,4 +41,30 @@ Matematika znižanja DDV z 9,5 % na 5 % pomeni, da se maloprodajna cena (ob **10
   - Trajni 5 % DDV na osnovna živila: **159 mio € letno** (0,20 % BDP).
   - Začasni 9,5 % DDV na energente: **183 mio €** (0,23 % BDP, enkratno do 9 mesecev).
   - **Skupaj DDV ukrepi: 342 mio €.**
-- **Glavna ekonomska dilema:** Znižanje DDV je **vseobsegajoč, a slabo ciljan ukrep** — enako davčno subvencijo prejme družina na minimalni plači in gospodinjstvo z najvišjimi dohodki (premožnejši v absolutnih evrih celo več, ker porabijo več hrane in energije). Za 159 mio € letno bi bilo mogoče socialno najšibkejšim nameniti bistveno višje ciljane dodatke, po drugi strani pa nižji DDV pomaga tudi kmetom in zmanjšuje nakupovanje v sosednjih državah (Hrvaška ima že 5 % DDV na del osnovnih živil, Italija 4 %).
+
+---
+
+## 4. Kaj se je DEJANSKO zgodilo v primerljivih državah? (Empirični dokazi)
+
+### A) Znižanje DDV na osnovna živila — 5 evropskih izkušenj
+
+| Država in ukrep | Prenos v cene na policah (študije) | Kaj so ugotovile centralne banke in ekonomisti? |
+|---|---|---|
+| **Hrvaška** *(2019 in 2022: 13 %/25 % → 5 %)* | **Delni (~50 % v povprečju)** *(HNB)* | Najbolj primerljiva s Slovenijo (iste trgovske verige: Spar, Lidl, Eurospin, Konzum/Mercator). Pri jajcih, mleku in svežem mesu je bil padec opazen, pri drugih izdelkih pa sta polovico znižanja absorbirali rast stroškov in koncentracija trgovcev. |
+| **Španija** *(2023–2024: 4 %/10 % → 0 %/5 %)* | **90 %–100 % takoj** *(Banco de España, EsadeEcPol)* | Ob veliki javni pozornosti trgovci **niso** pospravili davka v žep. Vendar je analiza EsadeEcPol/FEDEA pokazala, da je **50 % celotnega izpada proračuna šlo zgornjim 40 % najpremožnejših gospodinjstev**. Banco de España ocenjuje ukrep kot drag in slabo ciljan. |
+| **Portugalska** *(2023: »IVA Zero«)* | **~100 % ves čas ukrepa** *(Banco de Portugal)* | Znižalo je mesečno inflacijo za ~0,7 odstotne točke; po izteku ukrepa so se cene simetrično vrnile nazaj. |
+| **Poljska** *(2022–2024: 5 % → 0 % → 5 %)* | **Sprva 44–58 %, po 5 mes. ~95 %** *(NBP, RePEc)* | Visok prenos je bil dosežen predvsem zaradi **aktivnega nadzora urada za varstvo konkurence in potrošnikov**. Aprila 2024 je Poljska stopnjo vrnila na 5 %, ker je inflacija upadla, proračun pa je potreboval prihodke. |
+| **Slovaška** *(2025: trajno 5 % na osnovna živila)* | *Strukturna reforma* | Slovaška je osnovna živila trajno znižala na **5 %**, **vendar je to pokrila z dvigom splošnega DDV z 20 % na 23 %** (in 19 % za ostalo hrano), da ni povzročila proračunskega primanjkljaja. |
+
+### B) Začasni 9,5 % DDV na energente — lastna slovenska izkušnja (2022–2023)
+Slovenija je natanko ta ukrep že izvedla od **1. 9. 2022 do 31. 5. 2023** (*ZNUDDVE*, 9 mesecev):
+- **Prenos na položnice:** **~100 %**, ker je bil ukrep obvezno kombiniran z **državno regulacijo cen** elektrike in plina (kar ZIURS v 40. členu prav tako predvideva).
+- **Proračunski izpad:** takrat **~130 mio €** (za leto 2027 Fiskalni svet ocenjuje **183 mio €**).
+- **Učinek:** učinkovit »gasilski aparat« sredi akutne energetske krize 2022/23; gospodinjstva so prihranila od nekaj deset do nekaj sto evrov (največ absolutno tista z večjimi hišami in večjo porabo).
+
+---
+
+## 5. Objektivna napoved za Slovenijo
+1. **Osnovna živila:** Če bo spremljano z javnim nadzorom cen (npr. primerjalnik košarice), se bo na police realno preneslo **50 % do 90 %** znižanja (realni padec cen izdelkov s seznama za **2 % do 3,7 %**, torej **~8 do 16 € prihranka na mesec** za povprečno gospodinjstvo).
+2. **Distribucijski učinek:** Ukrep pomaga vsem, a je slabo ciljan — približno polovica od **159 mio €** letnega izpada gre premožnejšim gospodinjstvom. Za razliko od Slovaške ZIURS tega izpada **ne pokriva z drugim virom**.
+3. **Energenti:** Če vlada ukrep aktivira ob regulaciji cen, se bo skoraj 100 % poznalo na položnicah (**~15–26 €/mes** za 9 mesecev), vendar stane **183 mio €** in ima največji smisel le ob resnem cenovnem šoku.
