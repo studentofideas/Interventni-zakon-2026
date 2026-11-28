@@ -148,7 +148,7 @@ function renderSalary() {
           <span class="alt-card-sub">${isAbove ? '+' : ''}${fmtEur(dNeto * 12)}/leto · le zgornjih ~1,2 % zaposlenih</span>
         </div>
         <div class="alt-card alt-card-pro">
-          <span class="alt-card-title">+20 % splošna olajšava</span>
+          <span class="alt-card-title">~+20 % splošna olajšava (ocena)</span>
           <strong class="alt-card-num">+${fmtEurDec(dOl20)}/mes</strong>
           <span class="alt-card-sub">+${fmtEur(dOl20 * 12)}/leto · za vseh 100 % zaposlenih</span>
         </div>
@@ -160,7 +160,7 @@ function renderSalary() {
           <li><strong>Kdo dobi korist:</strong> Pri olajšavi gre 100 % prihranka delavcu v neto plačo (za vseh 100 % zaposlenih); pri kapici ~60 % prihranka prejme delodajalec, ukrep pa zajame le zgornjih ~1,2 % plač.</li>
           <li><strong>Učinek na potrošnjo:</strong> Zaposleni z nižjimi in povprečnimi plačami dodaten neto dohodek takoj porabijo doma (večji povratni učinek prek DDV).</li>
         </ul>
-        <p style="margin:10px 0 0;font-size:0.8rem"><strong>Skupna točka:</strong> Oba ukrepa predstavljata 265 mio € neposrednega javnofinančnega izpada na letni ravni.</p>
+        <p style="margin:10px 0 0;font-size:0.8rem"><strong>Skupna točka:</strong> Oba ukrepa predstavljata ~265 mio € neposrednega javnofinančnega izpada letno <em>(ocena ~+20 % oz. +1.110 € olajšave temelji na ~1 mio zavezancev za dohodnino in preteklih ocenah Ministrstva za finance: ~220–250 mio € izpada na vsakih +1.000 € olajšave)</em>.</p>
       </div>
     </div>
   `;
