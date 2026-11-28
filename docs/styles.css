@@ -545,8 +545,9 @@ h1, h2, h3 {
   display: flex;
   flex-wrap: wrap;
   gap: 18px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
   font-size: 0.84rem;
   color: var(--ink-muted);
 }

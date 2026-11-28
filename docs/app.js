@@ -432,7 +432,6 @@ function renderBudget(filter = 'vse') {
     </div>
   `;
   budgetBars.innerHTML =
-    legendHtml +
     items
       .map(
         (d) => `
@@ -450,7 +449,7 @@ function renderBudget(filter = 'vse') {
       </div>
     `
       )
-      .join('');
+      .join('') + legendHtml;
 }
 
 document.querySelectorAll('#fundFilters .filter-btn').forEach((btn) =>
