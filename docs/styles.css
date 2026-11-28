@@ -613,9 +613,14 @@ h1, h2, h3 {
 }
 
 /* Budget charts side-by-side */
+.charts-shared-title {
+  font-size: 1.35rem;
+  margin: 0 0 14px;
+}
+
 .budget-charts-grid {
   display: grid;
-  grid-template-columns: 1fr 1.18fr;
+  grid-template-columns: 1fr 1.24fr;
   gap: 24px;
   align-items: stretch;
 }
@@ -743,13 +748,7 @@ h1, h2, h3 {
   justify-content: space-between;
 }
 
-.sankey-head h3 {
-  font-size: 1.2rem;
-  margin-bottom: 4px;
-}
-
 .sankey-wrap {
-  margin-top: 12px;
   width: 100%;
   flex: 1;
   display: flex;
@@ -760,6 +759,19 @@ h1, h2, h3 {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.sankey-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.sankey-hint {
+  margin: 0 0 6px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink);
 }
 
 .sankey-link {
@@ -800,8 +812,8 @@ h1, h2, h3 {
 }
 
 .sankey-note {
-  margin: 12px 0 0;
-  font-size: 0.8rem;
+  margin: 0;
+  font-size: 0.78rem;
   color: var(--ink-muted);
 }
 
