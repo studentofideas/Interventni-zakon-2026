@@ -156,11 +156,12 @@ function renderSalary() {
       <div class="alt-diffs">
         <strong>4 ključne razlike:</strong>
         <ul>
-          <li><strong>ZPIZ in ZZZS ostaneta nedotaknjena:</strong> Kapica prazni pokojninsko in zdravstveno blagajno; olajšava zniža le dohodnino.</li>
+          <li><strong>ZPIZ in ZZZS vs. dohodnina:</strong> Kapica prazni pokojninsko in zdravstveno blagajno; olajšava zniža le dohodnino (proračun in občine, ki prejmejo 54 % dohodnine).</li>
           <li><strong>Kdo dobi korist:</strong> Pri olajšavi gre 100 % prihranka delavcu v neto plačo; pri kapici ~60 % prihranka prejme delodajalec (nižji Bruto II).</li>
           <li><strong>Učinek na potrošnjo:</strong> Zaposleni z nižjimi in povprečnimi plačami dodaten neto dohodek takoj porabijo doma (večji povratni učinek prek DDV).</li>
-          <li><strong>Potreba po pokritju:</strong> Tudi dvig olajšave bi moral imeti nadomestni vir (npr. davek na investicijske nepremičnine), sicer ustvari proračunski primanjkljaj in zniža prihodke občin.</li>
+          <li><strong>Koga ukrep zajame:</strong> Kapica pomaga le zgornjim ~1,2 % plač (nad 7.500 € bruto); dvig olajšave pa razbremeni vseh 100 % zaposlenih.</li>
         </ul>
+        <p style="margin:10px 0 0;font-size:0.8rem"><strong>Skupna točka:</strong> Oba ukrepa brez nadomestnega vira (npr. davka na investicijske nepremičnine) ustvarita 265 mio € javnofinančnega izpada.</p>
       </div>
     </div>
   `;
