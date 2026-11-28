@@ -109,8 +109,31 @@ async function callGemini(apiKey, model, contents) {
   return res;
 }
 
+function logChat(env, ctx, entry) {
+  // Always emit structured JSON for Cloudflare Workers Logs (Observability)
+  console.log(JSON.stringify({ type: 'ziurs_chat', ...entry }));
+
+  // Persist asynchronously to Cloudflare D1 (no IP / no PII; 0 ms added latency)
+  if (env.CHAT_DB && ctx && typeof ctx.waitUntil === 'function') {
+    const stmt = env.CHAT_DB.prepare(
+      `INSERT INTO chat_logs (question, reply, source, model, prompt_tokens, output_tokens, total_tokens, reason)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)`
+    ).bind(
+      entry.question || '',
+      entry.reply || null,
+      entry.source || 'unknown',
+      entry.model || null,
+      entry.promptTokens || 0,
+      entry.outputTokens || 0,
+      entry.totalTokens || 0,
+      entry.reason || null
+    );
+    ctx.waitUntil(stmt.run().catch((err) => console.error('D1 log error:', String(err))));
+  }
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname === '/api/chat') {
@@ -169,6 +192,19 @@ export default {
               .join('')
               .trim();
             if (reply) {
+              const usage = data?.usageMetadata || {};
+              const promptTokens = usage.promptTokenCount || 0;
+              const outputTokens = usage.candidatesTokenCount || 0;
+              const totalTokens = usage.totalTokenCount || (promptTokens + outputTokens);
+              logChat(env, ctx, {
+                question: message,
+                reply,
+                source: 'gemini',
+                model,
+                promptTokens,
+                outputTokens,
+                totalTokens,
+              });
               return jsonRes({ reply, source: 'gemini', model });
             }
             errors.push(`${model}:empty`);
@@ -185,7 +221,18 @@ export default {
         }
       }
 
-      return jsonRes({ fallback: true, reason: 'quota_or_unavailable', detail: errors.join(' | ') }, 200);
+      const detail = errors.join(' | ');
+      logChat(env, ctx, {
+        question: message,
+        reply: null,
+        source: 'fallback',
+        model: null,
+        promptTokens: 0,
+        outputTokens: 0,
+        totalTokens: 0,
+        reason: detail || 'quota_or_unavailable',
+      });
+      return jsonRes({ fallback: true, reason: 'quota_or_unavailable', detail }, 200);
     }
 
     // Serve static files from ./docs

@@ -1,10 +1,20 @@
 {
-  "name": "interventnizakon2026",
-  "main": "src/worker.js",
-  "compatibility_date": "2026-11-28",
-  "keep_vars": true,
-  "assets": {
-    "directory": "./docs",
-    "binding": "ASSETS"
-  }
+	"name": "interventnizakon2026",
+	"main": "src/worker.js",
+	"compatibility_date": "2026-11-28",
+	"keep_vars": true,
+	"observability": {
+		"enabled": true
+	},
+	"assets": {
+		"directory": "./docs",
+		"binding": "ASSETS"
+	},
+	"d1_databases": [
+		{
+			"binding": "CHAT_DB",
+			"database_name": "ziurs-chat-logs",
+			"database_id": "b6e78013-514b-45ed-b983-b4899a9cc091"
+		}
+	]
 }
