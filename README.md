@@ -11,4 +11,13 @@ Projekt za celovito, pregledno in na podatkih temelječo razlago **Zakona o inte
 
 ## Struktura repozitorija
 - `interventni zakon za razvoj slovenije 2026.pdf` — uradno besedilo ZIURS (sprejeto v DZ 11. 5. 2026, EPA 15-X)
-- `raziskava/` — strukturirane analize po področjih, proračunski izračuni in mednarodne primerjave
+- `raziskava/` — 13 strukturiranih dokumentov s pravno primerjavo, proračunskimi ocenami, izračuni plač/normirancev/pokojnin/najemnin/DDV/zdravstva in mednarodnimi primerjavami
+- `docs/` — statična, odzivna informativna spletna stran (HTML/CSS/JS brez zunanjih gradilnih odvisnosti)
+
+## Lokalni ogled in objava spletne strani
+- **Lokalni ogled:** odprite `docs/index.html` neposredno v brskalniku ali zaženite:
+  ```bash
+  python3 -m http.server 8080 --directory docs
+  ```
+  in obiščite `http://localhost:8080`.
+- **Brezplačna objava na GitHub Pages:** potisnite repozitorij na GitHub, v nastavitvah repozitorija odprite **Settings → Pages → Source: Deploy from a branch**, izberite vejo `main` in mapo `/docs`. Stran bo v minuti javno dostopna.
