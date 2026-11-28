@@ -666,35 +666,53 @@ function renderSankey() {
     </svg>
   `;
 
-  // Interactive hover highlighting
+  // Interactive hover & tap/click highlighting (desktop + mobile)
   const allLinks = wrap.querySelectorAll('.sankey-link');
   const allNodes = wrap.querySelectorAll('.sankey-node');
+  const svgEl = wrap.querySelector('.sankey-svg');
+  let pinnedId = null;
 
   const clearHighlight = () => {
     allLinks.forEach((p) => p.classList.remove('active', 'dim'));
     allNodes.forEach((n) => n.classList.remove('dim'));
   };
 
+  const highlightNode = (id) => {
+    const connected = new Set([id]);
+    allLinks.forEach((p) => {
+      const match = p.dataset.s === id || p.dataset.t === id;
+      p.classList.toggle('active', match);
+      p.classList.toggle('dim', !match);
+      if (match) {
+        connected.add(p.dataset.s);
+        connected.add(p.dataset.t);
+      }
+    });
+    allNodes.forEach((n) => n.classList.toggle('dim', !connected.has(n.dataset.node)));
+  };
+
   allNodes.forEach((node) => {
     const id = node.dataset.node;
     node.addEventListener('mouseenter', () => {
-      const connected = new Set([id]);
-      allLinks.forEach((p) => {
-        const match = p.dataset.s === id || p.dataset.t === id;
-        p.classList.toggle('active', match);
-        p.classList.toggle('dim', !match);
-        if (match) {
-          connected.add(p.dataset.s);
-          connected.add(p.dataset.t);
-        }
-      });
-      allNodes.forEach((n) => n.classList.toggle('dim', !connected.has(n.dataset.node)));
+      if (!pinnedId) highlightNode(id);
     });
-    node.addEventListener('mouseleave', clearHighlight);
+    node.addEventListener('mouseleave', () => {
+      if (!pinnedId) clearHighlight();
+    });
+    node.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (pinnedId === id) {
+        pinnedId = null;
+        clearHighlight();
+      } else {
+        pinnedId = id;
+        highlightNode(id);
+      }
+    });
   });
 
   allLinks.forEach((p) => {
-    p.addEventListener('mouseenter', () => {
+    const highlightLink = () => {
       allLinks.forEach((o) => {
         o.classList.toggle('active', o === p);
         o.classList.toggle('dim', o !== p);
@@ -703,9 +721,32 @@ function renderSankey() {
         const keep = n.dataset.node === p.dataset.s || n.dataset.node === p.dataset.t;
         n.classList.toggle('dim', !keep);
       });
+    };
+    p.addEventListener('mouseenter', () => {
+      if (!pinnedId) highlightLink();
     });
-    p.addEventListener('mouseleave', clearHighlight);
+    p.addEventListener('mouseleave', () => {
+      if (!pinnedId) clearHighlight();
+    });
+    p.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const linkKey = `${p.dataset.s}-${p.dataset.t}`;
+      if (pinnedId === linkKey) {
+        pinnedId = null;
+        clearHighlight();
+      } else {
+        pinnedId = linkKey;
+        highlightLink();
+      }
+    });
   });
+
+  if (svgEl) {
+    svgEl.addEventListener('click', () => {
+      pinnedId = null;
+      clearHighlight();
+    });
+  }
 }
 
 renderSankey();
