@@ -25,7 +25,7 @@ ZIURS posega v položaj upokojencev in starejših delavcev na **štirih ključni
 ### Proračunski in ekonomski učinek
 - **Ocena Fiskalnega sveta:** **257 milijonov € letno** (0,32 % BDP — 2. največja postavka v celem zakonu).
 - **Argument ZA:** Močna spodbuda, da izkušeni kadri (zdravniki, inženirji, učitelji, obrtniki) ostanejo na trgu dela v času pomanjkanja delovne sile in hkrati še naprej plačujejo prispevke ter dohodnino.
-- **Argument PROTI (*mrtva teža*):** Velik del teh 257 mio € gre ljudem (~25.000+), ki bi **tako ali tako ostali zaposleni** (zlasti najbolje plačani in ne-fizični poklici), medtem ko delavci v fizično težkih poklicih po 60./65. letu pogosto sploh ne zmorejo nadaljevati z delom.
+- **Argument PROTI:** Velik del teh 257 mio € gre tudi tistim (~25.000+ ljudem), ki bi svoje delo opravljali tudi brez tega ukrepa (zlasti najbolje plačani in ne-fizični poklici), zato je učinek na novo zaposlenost manjši od celotnega stroška, medtem ko delavci v fizično težkih poklicih po 60./65. letu pogosto sploh ne zmorejo nadaljevati z delom.
 
 ---
 

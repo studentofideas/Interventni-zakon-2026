@@ -425,9 +425,17 @@ const budgetBars = document.getElementById('budgetBars');
 function renderBudget(filter = 'vse') {
   const items = filter === 'vse' ? budgetData : budgetData.filter((d) => d.fund === filter);
   const max = 265;
-  budgetBars.innerHTML = items
-    .map(
-      (d) => `
+  const legendHtml = `
+    <div class="budget-legend" aria-label="Legenda grafa">
+      <span class="legend-item"><span class="legend-dot socialne"></span>Socialne blagajne (ZPIZ, ZZZS, DO) — 735 mio €</span>
+      <span class="legend-item"><span class="legend-dot proracun"></span>Državni proračun in občine (davki) — 461 mio €</span>
+    </div>
+  `;
+  budgetBars.innerHTML =
+    legendHtml +
+    items
+      .map(
+        (d) => `
       <div>
         <div class="bar-item-head">
           <div>
@@ -441,8 +449,8 @@ function renderBudget(filter = 'vse') {
         </div>
       </div>
     `
-    )
-    .join('');
+      )
+      .join('');
 }
 
 document.querySelectorAll('#fundFilters .filter-btn').forEach((btn) =>
@@ -464,9 +472,13 @@ const measures = [
     cost: '−265 mio €/leto',
     title: 'Socialna (razvojna) kapica pri 7.500 €',
     change: 'Prispevki za socialno varnost se obračunajo največ od 7.500 € bruto mesečno (dohodnina ostaja 50 %).',
-    pro: 'Znižuje strošek dela za vrhunske strokovnjake in menedžment; podobno imata Avstrija (6.930 €) in Nemčija.',
+    pro: 'Znižuje strošek dela za vrhunske strokovnjake in vodilne kadre; podobno imata Avstrija (6.930 €) in Nemčija.',
     con: 'Zajame le zgornjih ~1,2 % zaposlenih (11–13,7 tisoč ljudi); največja proračunska luknja za ZPIZ in ZZZS brez nadomestnega vira.',
-    trap: 'Inženirji in strokovnjaki s plačo med 3.000 € in 7.500 € bruto s to kapico ne dobijo 0 €.',
+    trap: 'Zaposleni s plačo med 3.000 € in 7.500 € bruto s to kapico ne dobijo 0 €.',
+    details: [
+      '<strong>Kako deluje v praksi:</strong> Pri plači 10.000 € bruto (2.500 € nad kapico) se prispevki delavca znižajo za 577,50 €, delodajalca pa za 427,50 € (skupaj 1.005 € manj za ZPIZ/ZZZS). Ker se delavcu za 577,50 € poveča osnova za dohodnino v 50 % razredu, dobi <strong>+288,75 € več neto plače</strong>, proračun pa +288,75 € več dohodnine.',
+      '<strong>Širša slika:</strong> Avstrija in Nemčija imata kapico sistemsko vgrajeno že desetletja in jo pokrivata z drugimi davki. Ekonomisti kot pravičnejšo alternativo za Slovenijo pogosto predlagajo dvig splošne olajšave in razbremenitev srednjega razreda (2.500–7.000 € bruto), pokrito z davkom na investicijske nepremičnine.',
+    ],
   },
   {
     cat: 'podjetnistvo',
@@ -477,6 +489,10 @@ const measures = [
     pro: 'Administrativna preprostost in močna spodbuda za izvoznike storitev (IT, svetovanje, oblikovanje).',
     con: 'Povečuje ogromen davčni razkorak proti redno zaposlenim (pri 100k €: 13,3 % vs. 51,7 % dajatev) in pritisk na prikrita delovna razmerja.',
     trap: 'Velja retroaktivno za celo leto 2026; polnim normirancem nad 60k € pade tudi pokojninska osnova.',
+    details: [
+      '<strong>Konkreten primer:</strong> Polni normiranec s 100.000 € prihodkov danes po ZPZR plača 10.400 € davka (maks. 48.000 € odhodkov), po ZIURS pa le <strong>4.000 €</strong> (80 % odhodkov). Ker mu močno pade dobiček, mu v naslednjem letu padejo še socialni prispevki (skupni prihranek nad 20.000 € letno).',
+      '<strong>Normirani vs. dejanski s.p.:</strong> Klasični obrtnik po dejanskih računih (npr. mizar, avtomehanik, gostinec) pri dohodnini ne dobi nobene spremembe — ugodnost velja izključno za normirance. Za polne normirance do 60.000 € prihodkov pa se davek ne spremeni (že danes plačujejo 4 %).',
+    ],
   },
   {
     cat: 'podjetnistvo',
@@ -487,6 +503,10 @@ const measures = [
     pro: 'Občutna razbremenitev za mikro podjetnike in male kmete z zelo nizkim prometom.',
     con: 'Zmanjšuje prihodke ZPIZ/ZZZS; kdor izda več kot ~1.482 € računov na mesec, izpade iz ukrepa.',
     trap: 'Za razliko od obstoječe 50 %/30 % oprostitve za začetnike ta ukrep zniža tudi pokojninsko in bolniško osnovo.',
+    details: [
+      '<strong>Kaj že velja danes:</strong> Vsak, ki prvič odpre s.p., je že po veljavnem 145. členu ZPIZ-2 v 1. letu oproščen 50 % PIZ prispevkov (~495 €/mes), v 2. letu pa 30 % (~574 €/mes) — brez omejitve prihodkov in <em>brez</em> znižanja pokojninske osnove (razliko krije država).',
+      '<strong>Kaj dodaja ZIURS:</strong> Novi 145.a člen zniža samo zavarovalno osnovo na 667 €/mes (~307 €/mes prispevkov), a le če skupni <em>prihodki</em> (ne dobiček) ne presegajo 17.783 € letno. Ukrep je mogoče koristiti samo enkrat za 24 mesecev.',
+    ],
   },
   {
     cat: 'pokojnine',
@@ -495,8 +515,12 @@ const measures = [
     title: '100 % pokojnina ob nadaljevanju dela',
     change: 'Namesto 40 % (3 leta) in 20 % pokojnine ob delu lahko starostni upokojenci prejemajo 100 % pokojnine poleg plače.',
     pro: 'Močna spodbuda, da izkušeni kadri ostanejo na trgu dela ob pomanjkanju delovne sile.',
-    con: '2. največji strošek v zakonu; velik del denarja gre ~25.000 ljudem, ki bi delali tudi sicer (mrtva teža).',
+    con: '2. največji strošek v zakonu; velik del tega zneska gre tudi približno 25.000 ljudem, ki bi svoje delo opravljali tudi brez tega ukrepa, zato je učinek na novo zaposlenost manjši od celotnega stroška.',
     trap: 'Občasno delo upokojencev (ZUTD, 1.020 ur) ostaja nespremenjeno. Pri 100 % pokojnini ob rednem delu se izplačilo ustavi pri bolniški nad 30 dni, ni 3 % letnega bonusa in ne pripada zagotovljena pokojnina.',
+    details: [
+      '<strong>Kdo je upravičen in kaj je razlika z občasnim delom (1.020 ur):</strong> Občasno delo upokojencev po ZUTD (do 1.020 ur/leto) ostaja povsem enako. Novost ZIURS je, da se lahko <em>starostni</em> upokojenec (brez dodane dobe) ponovno redno zaposli za polni delovni čas ali odpre s.p. brez omejitve ur in zaslužka ter ohrani 100 % pokojnine.',
+      '<strong>Omejitve:</strong> Za <em>predčasne, vdovske in družinske</em> pokojnine ta ukrep ne velja (ob redni zaposlitvi se ustavijo na 0 %). Prav tako pri 100 % pokojnini ob delu ne pripada socialni dodatek do zagotovljene/najnižje pokojnine — vrne se šele ob dokončni upokojitvi.',
+    ],
   },
   {
     cat: 'pokojnine',
@@ -505,8 +529,12 @@ const measures = [
     title: 'Avtomatično prenehanje pogodbe ob upokojitvi',
     change: 'Pogodba o zaposlitvi preneha po samem zakonu ob izpolnitvi pogojev za starostno pokojnino, če ni dogovora.',
     pro: 'Delodajalcem olajša pomlajevanje kolektivov in predvidljivo kadrovsko načrtovanje.',
-    con: 'Sindikati opozarjajo na »prisilno upokojevanje« in izgubo varnosti starejših delavcev (brez odpravnine iz poslovnega razloga).',
+    con: 'Sindikati opozarjajo na izgubo delovnopravne varnosti starejših delavcev, ki želijo delati naprej, ter prekinitev brez poslovne odpravnine.',
     trap: 'Delavec mora vsaj 90 dni prej pisno prositi za nadaljevanje; delodajalec ga lahko zavrne z utemeljenimi razlogi.',
+    details: [
+      '<strong>Kako poteka postopek:</strong> Danes delavec sam odloči, kdaj bo šel v pokoj. Po novem 119.a členu ZDR-1 pogodba preneha samodejno. Če želi delavec ostati, mora najmanj 90 dni prej vložiti pisni predlog. Delodajalec ima 30 dni za odgovor; če ne odgovori, se pogodba nadaljuje pod enakimi pogoji.',
+      '<strong>Prehodno obdobje (56. člen):</strong> Za delavce, ki pogoje za starostno pokojnino že izpolnjujejo ali jih bodo do 31. 12. 2026, pogodba preneha v enem letu od uveljavitve zakona, razen če se z delodajalcem dogovorijo drugače.',
+    ],
   },
   {
     cat: 'pokojnine',
@@ -517,6 +545,10 @@ const measures = [
     pro: 'Takojšnja razbremenitev upokojencev (120–180 €/leto) in konec dvojnega plačevanja pri popoldanskem delu.',
     con: 'Blagajna za domove za starejše in oskrbo na domu izgubi 81 mio €/leto ob hitrem staranju prebivalstva.',
     trap: 'V Nemčiji upokojenci plačujejo 3,6 %–4,2 % za DO; brez nadomestnega vira grozi višja stopnja za zaposlene.',
+    details: [
+      '<strong>Kam gre ta denar:</strong> Prispevek za dolgotrajno oskrbo se na ločenem računu ZZZS zbira od julija 2025 (skupni letni obseg ~600+ mio €). Ukinitev 1 % za upokojence po oceni ZZZS pomeni ~74 mio € manj, popoldanski s.p. in avtorske pogodbe pa še ~7 mio €.',
+      '<strong>Kratkoročni vs. dolgoročni pogled:</strong> V prvem letu delovanja je v blagajni ostal presežek zaradi počasnega vzpostavljanja mreže, dolgoročno pa bo staranje prebivalstva močno povečalo stroške domov in oskrbe na domu.',
+    ],
   },
   {
     cat: 'zivljenje',
@@ -527,6 +559,10 @@ const measures = [
     pro: 'Znižuje ceno osnovne košarice (~8–16 €/mes) in pomaga kmetom pri nakupu semen ter gnojil.',
     con: 'Drago in slabo ciljan ukrep (~50 % koristi premožnejšim); za razliko od Avstrije in Slovaške ni protifinanciran.',
     trap: '58. člen izključuje vse predelane/mešane izdelke (salame, sadni jogurti); ni nobenega zakonskega nadzora marž.',
+    details: [
+      '<strong>Matematika na blagajni:</strong> Znižanje DDV z 9,5 % na 5 % pomeni največ <strong>4,11 %</strong> nižjo ceno na polici (ob 100 % prenosu). Za družino, ki za izdelke s seznama porabi 300 € na mesec, je to največ 12,30 €/mes.',
+      '<strong>Kaj pravijo izkušnje iz tujine:</strong> V Avstriji (od 1. 7. 2026) in Španiji so trgovci znižanje v prvih mesecih večinoma prenesli v cene (90–100 %), na Hrvaškem le ~50 %. Dolgoročna študija EU (Benzarti et al.) pa opozarja, da brez stalnega nadzora del znižanja sčasoma ponikne v maržah.',
+    ],
   },
   {
     cat: 'zivljenje',
@@ -537,6 +573,10 @@ const measures = [
     pro: 'Preverjen ukrep (Slovenija 2022–2023): ob regulaciji cen se skoraj 100 % prenese na položnice (~15–26 €/mes).',
     con: 'Visok strošek (183 mio €) in večji absolutni prihranek za lastnike velikih hiš z visoko porabo.',
     trap: 'Ukrep ne začne veljati samodejno — aktivirati ga mora vlada s posebnim sklepom.',
+    details: [
+      '<strong>Lastna slovenska izkušnja:</strong> Od 1. 9. 2022 do 31. 5. 2023 (9 mesecev) smo v Sloveniji že imeli natanko tak 9,5 % DDV na energente (takrat je stal ~130 mio €). Ker je bila sočasno uvedena regulacija cen, se je znižanje v celoti poznalo na položnicah.',
+      '<strong>Kdaj je smiseln:</strong> Kot krizni ukrep ob nenadnem skoku borznih cen energentov je zelo učinkovit; v mirnejših razmerah pa je za proračun zelo drag (183 mio €) in ne spodbuja varčevanja z energijo.',
+    ],
   },
   {
     cat: 'zdravstvo',
@@ -547,6 +587,10 @@ const measures = [
     pro: 'Odpravlja protiustavnost 53.b člena (odločba US U-I-79/25) in preprečuje nenaden odhod specialistov iz bolnišnic.',
     con: 'Gre preko odločbe US in črta tudi ustavno potrjene varovalke pri koncesionarjih; tveganje dvotirnega zdravstva (avstrijski scenarij).',
     trap: 'Če direktor ne odloči o vlogi zdravnika v 30 dneh, se soglasje šteje za avtomatično podano.',
+    details: [
+      '<strong>Odločba Ustavnega sodišča (U-I-79/25):</strong> Decembra 2025 je Ustavno sodišče razsodilo, da je bila stroga prepoved popoldanskega dela (53.b člen) protiustavna, hkrati pa je <em>potrdilo</em> ustavnost omejitev s.p. v javni mreži in nepridobitnosti koncesionarjev. ZIURS poleg 53.b člena rahlja tudi del teh ustavno potrjenih varovalk.',
+      '<strong>Učinek škarij na javno zdravstvo:</strong> Največje tveganje je sočasnost dveh procesov — ZZZS v ZIURS izgubi del prihodkov (socialna kapica, nižje osnove s.p., manj regresov), obenem pa se zrahlja ločnica z zasebnim sektorjem, kar lahko pospeši prehod v dvotirno zdravstvo (kot v Avstriji, kjer ima že ~39 % ljudi zasebno zdravstveno zavarovanje).',
+    ],
   },
   {
     cat: 'zdravstvo',
@@ -557,6 +601,10 @@ const measures = [
     pro: 'Ščiti mala podjetja pred stečajem v primeru hude delovne nesreče.',
     con: 'Stroške nesreč iz navadne malomarnosti v celoti prenese na skupno zdravstveno blagajno vseh zavarovancev.',
     trap: '20-kratnik najnižje pokojninske osnove (~25.795 €) velja pri hudi malomarnosti; pri naklepu ostaja polna odgovornost.',
+    details: [
+      '<strong>Kaj je regresni zahtevek ZZZS:</strong> Če se delavec huje poškoduje na delu zaradi opustitve varnostnih ukrepov, stroške njegovega zdravljenja in dolgotrajne bolniške najprej plača ZZZS, nato pa jih terja nazaj od odgovornega delodajalca (ali povzročitelja nesreče).',
+      '<strong>Kaj spremeni ZIURS:</strong> Pri navadni malomarnosti ZZZS tega denarja ne bo več smel terjati; pri hudi malomarnosti pa največ do ~25.800 € (tudi če zdravljenje stane 150.000 €). Postopki, ki so že v teku, se dokončajo po starem zakonu (62. člen).',
+    ],
   },
   {
     cat: 'stanovanja',
@@ -567,6 +615,10 @@ const measures = [
     pro: '4,5 % efektivni davek močno zmanjšuje sivo ekonomijo in spodbuja stalno prebivališče; zamik ZGos-1 rešuje normativni vakuum gostincev.',
     con: 'Notranje protislovje: opustitev omejitev Airbnb za 2027 zadržuje stanovanja v turizmu in zvišuje dolgoročne najemnine.',
     trap: 'Ni obveznosti za znižanje najemnin; samski nad 30 let ali upokojenec v najemu sta obdavčena 3× višje kot 29-letnik.',
+    details: [
+      '<strong>Zakaj zamik ZGos-1 za gostince:</strong> Novi Zakon o gostinstvu (1. 1. 2026) je razveljavil stare pravilnike o obratovalnem času in kategorizaciji, preden so bili sprejeti novi — nastala je pravna zmeda za gostince in AJPES. Zamik do konca 2026 ta problem začasno reši.',
+      '<strong>Sporni 45. člen (Airbnb):</strong> Zraven je dodana popolna odprava 60-dnevne omejitve kratkoročnega oddajanja v letu 2027. V Ljubljani, na Obali in Bledu kratkoročni najem še vedno prinaša bistveno višji donos od dolgoročnega (tudi pri 5 % davka), tuje študije (Barcelona, Berlin) pa dokazujejo, da to zvišuje dolgoročne najemnine.',
+    ],
   },
 ];
 
@@ -588,6 +640,12 @@ function renderMeasures(cat = 'vsi') {
           <li><strong>PROTI:</strong> ${m.con}</li>
         </ul>
         <div class="measure-trap"><strong>Drobni tisk:</strong> ${m.trap}</div>
+        <details class="measure-more">
+          <summary>Preberi podrobnejšo razlago</summary>
+          <div class="measure-more-body">
+            ${m.details.map((p) => `<p>${p}</p>`).join('')}
+          </div>
+        </details>
       </article>
     `
     )
