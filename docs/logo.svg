@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" width="360" height="72" role="img" aria-label="Referendum ZIURS — 6. 12. 2026">
+  <!-- Icon mark -->
+  <g transform="translate(4, 4)">
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="#111827"/>
+    <rect x="21" y="11" width="22" height="23" rx="3" fill="#faf9f6"/>
+    <rect x="25" y="16" width="5.5" height="4" rx="1.5" fill="#0f766e"/>
+    <rect x="32.5" y="17" width="6.5" height="2" rx="1" fill="#111827"/>
+    <rect x="25" y="23" width="5.5" height="4" rx="1.5" fill="#b45309"/>
+    <rect x="32.5" y="24" width="6.5" height="2" rx="1" fill="#111827"/>
+    <path d="M13 33.5 C13 32.1 14.1 31 15.5 31 H48.5 C49.9 31 51 32.1 51 33.5 V47 C51 50.3 48.3 53 45 53 H19 C15.7 53 13 50.3 13 47 Z" fill="#1d4ed8"/>
+    <rect x="18" y="31" width="28" height="3.2" rx="1.6" fill="#0f172a"/>
+    <line x1="23" y1="42" x2="41" y2="42" stroke="#faf9f6" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="23" cy="42" r="2" fill="#faf9f6"/>
+    <circle cx="41" cy="42" r="2" fill="#faf9f6"/>
+    <path d="M32 42 L29.2 47 H34.8 Z" fill="#faf9f6"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="82" y="34" font-family="'Newsreader', Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#111827" letter-spacing="-0.01em">
+    Referendum ZIURS
+  </text>
+  <text x="83" y="54" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#4b5563" letter-spacing="0.04em">
+    6. 12. 2026 · NEODVISNA RAZLAGA
+  </text>
+</svg>
