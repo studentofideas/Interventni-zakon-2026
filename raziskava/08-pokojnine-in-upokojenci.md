@@ -17,6 +17,11 @@ ZIURS posega v položaj upokojencev in starejših delavcev na **štirih ključni
 4. **Samo starostna pokojnina (116. člen):** Ne velja za predčasne, vdovske ali družinske pokojnine (pri ponovni zaposlitvi se te ustavijo).
 5. **Poravnani prispevki (10. odst.):** Samozaposleni morajo imeti na dan uveljavitve v celoti poravnane socialne prispevke.
 
+### Kaj pa upokojenci, ki že danes delajo po pogodbi za začasno in občasno delo (do 1.020 ur/leto)?
+- **ZIURS Zakona o urejanju trga dela (ZUTD) ne spreminja** — začasno in občasno delo upokojencev (do 1.020 ur v koledarskem letu ob ohranitvi 100 % pokojnine, z omejitvijo letnega zaslužka) ostaja povsem enako kot danes.
+- **Kaj je novost po ZIURS:** Starostni upokojenci se lahko namesto občasnega dela (1.020 ur) ponovno **redno zaposlijo ali odprejo s.p. brez omejitve ur in zaslužka**, z vsemi delavskimi pravicami (regres, dopust, povračila), ter obdržijo 100 % starostne pokojnine.
+- **Kdaj pogodba za 1.020 ur (ZUTD) ostaja boljša ali edina izbira:** (1) za **predčasne upokojence** (ker se jim pri redni zaposlitvi pokojnina po 116. členu ustavi na 0 %); (2) za upokojence z **zagotovljeno/najnižjo pokojnino** (ki bi pri 115.a členu začasno izgubili socialni dodatek); (3) za res občasno delo nekaj dni na mesec.
+
 ### Proračunski in ekonomski učinek
 - **Ocena Fiskalnega sveta:** **257 milijonov € letno** (0,32 % BDP — 2. največja postavka v celem zakonu).
 - **Argument ZA:** Močna spodbuda, da izkušeni kadri (zdravniki, inženirji, učitelji, obrtniki) ostanejo na trgu dela v času pomanjkanja delovne sile in hkrati še naprej plačujejo prispevke ter dohodnino.

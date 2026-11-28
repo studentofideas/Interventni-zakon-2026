@@ -793,6 +793,46 @@ h1, h2, h3 {
   gap: 8px;
 }
 
+/* Sources */
+.sources-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.source-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.source-group h3 {
+  font-size: 1.18rem;
+  margin-bottom: 12px;
+}
+
+.source-group ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.source-group a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.source-group a:hover {
+  text-decoration: underline;
+}
+
 /* Footer */
 .site-footer {
   background: var(--ink);
@@ -821,7 +861,7 @@ h1, h2, h3 {
 
 /* Responsive */
 @media (max-width: 900px) {
-  .hero-grid, .two-col, .calc-panel, .budget-grid, .compass-cols {
+  .hero-grid, .two-col, .calc-panel, .budget-grid, .compass-cols, .sources-grid {
     grid-template-columns: 1fr;
   }
   .myths-grid {

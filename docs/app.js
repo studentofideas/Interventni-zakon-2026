@@ -264,6 +264,8 @@ function renderPension() {
 
   if (type === 'ne_dela') {
     desc = `Upokojenec, ki ne dela več, neposredno pridobi <strong>ukinitev 1 % prispevka za dolgotrajno oskrbo</strong> (${fmtEurDec(doSave)}/mes) ter morebitni prihranek pri DDV na osnovna živila (~8–16 €/mes). Blagajna za dolgotrajno oskrbo zaradi ukinitve izgubi 81 mio € letno.`;
+  } else if (type === 'obcasno_1020') {
+    desc = `<strong>ZIURS zakona ZUTD (1.020 ur/leto) ne spreminja</strong> — pogodba za začasno in občasno delo upokojencev ostaja enaka, poleg tega se ukine 1 % prispevek za DO (${fmtEurDec(doSave)}/mes). <strong>Novost ZIURS:</strong> starostni upokojenec se lahko namesto omejenih 1.020 ur po novem <strong>redno zaposli ali odpre s.p. brez omejitve ur in zaslužka</strong> (z regresom in dopustom) ter ohrani 100 % pokojnine. Občasno delo po ZUTD pa ostaja edina/boljša izbira za <strong>predčasne upokojence</strong> in prejemnike <strong>zagotovljene pokojnine</strong>.`;
   } else if (type === 'dela_40') {
     const gain = pen * 0.6;
     extraMonthly = gain + doSave;
@@ -279,12 +281,12 @@ function renderPension() {
       <div class="res-box highlight-pro">
         <span class="res-label">Mesečni učinek ZIURS</span>
         <span class="res-num">+${fmtEurDec(extraMonthly)}</span>
-        <span class="res-sub">Letno: +${fmtEur(extraMonthly * 12)}</span>
+        <span class="res-sub">Letno: +${fmtEur(extraMonthly * 12)} ${type === 'obcasno_1020' ? '(ukinitev 1 % DO; ZUTD 1.020 ur ostaja)' : ''}</span>
       </div>
       <div class="res-box highlight-warn">
         <span class="res-label">Strošek za ZPIZ / DO</span>
-        <span class="res-num">${type === 'ne_dela' ? '81 mio €' : '257 mio €'}</span>
-        <span class="res-sub">${type === 'ne_dela' ? 'letni izpad blagajne DO' : 'letni izpad ZPIZ za 100 % pokojnine'}</span>
+        <span class="res-num">${type === 'ne_dela' || type === 'obcasno_1020' ? '81 mio €' : '257 mio €'}</span>
+        <span class="res-sub">${type === 'ne_dela' || type === 'obcasno_1020' ? 'letni izpad blagajne DO' : 'letni izpad ZPIZ za 100 % pokojnine'}</span>
       </div>
     </div>
     <div class="flow-box">
@@ -494,7 +496,7 @@ const measures = [
     change: 'Namesto 40 % (3 leta) in 20 % pokojnine ob delu lahko starostni upokojenci prejemajo 100 % pokojnine poleg plače.',
     pro: 'Močna spodbuda, da izkušeni kadri ostanejo na trgu dela ob pomanjkanju delovne sile.',
     con: '2. največji strošek v zakonu; velik del denarja gre ~25.000 ljudem, ki bi delali tudi sicer (mrtva teža).',
-    trap: 'Ob bolniški nad 30 dni se 100 % pokojnina ustavi; ni 3 % letnega bonusa; ne pripada zagotovljena pokojnina.',
+    trap: 'Občasno delo upokojencev (ZUTD, 1.020 ur) ostaja nespremenjeno. Pri 100 % pokojnini ob rednem delu se izplačilo ustavi pri bolniški nad 30 dni, ni 3 % letnega bonusa in ne pripada zagotovljena pokojnina.',
   },
   {
     cat: 'pokojnine',

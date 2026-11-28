@@ -24,6 +24,7 @@
         <a href="#ukrepi">Vsi ukrepi</a>
         <a href="#tujina">Tuje izkušnje</a>
         <a href="#miti">Miti in dejstva</a>
+        <a href="#viri">Viri</a>
       </nav>
       <button class="nav-toggle" id="navToggle" aria-label="Odpri meni" aria-expanded="false">☰</button>
     </div>
@@ -173,8 +174,9 @@
             <div class="calc-controls">
               <div class="toggle-row">
                 <label class="radio-pill"><input type="radio" name="retType" value="ne_dela" checked /> Upokojenec, ki ne dela več</label>
-                <label class="radio-pill"><input type="radio" name="retType" value="dela_40" /> Dela naprej (prva 3 leta: danes 40 % → ZIURS 100 %)</label>
-                <label class="radio-pill"><input type="radio" name="retType" value="dela_20" /> Dela naprej (nad 3 leta: danes 20 % → ZIURS 100 %)</label>
+                <label class="radio-pill"><input type="radio" name="retType" value="obcasno_1020" /> Dela po pogodbi za občasno delo upokojencev (do 1.020 ur/leto, ZUTD)</label>
+                <label class="radio-pill"><input type="radio" name="retType" value="dela_40" /> Redno dela naprej (prva 3 leta: danes 40 % → ZIURS 100 %)</label>
+                <label class="radio-pill"><input type="radio" name="retType" value="dela_20" /> Redno dela naprej (nad 3 leta: danes 20 % → ZIURS 100 %)</label>
               </div>
               <label for="pensionRange">Mesečna starostna pokojnina: <strong id="pensionVal">1.050 €</strong></label>
               <input type="range" id="pensionRange" min="700" max="2500" step="50" value="1050" />
@@ -370,6 +372,42 @@
         </div>
       </div>
     </section>
+    <!-- SOURCES -->
+    <section id="viri" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Transparentnost in preverljivost</p>
+          <h2>Viri in uradni dokumenti</h2>
+          <p class="section-sub">Vse številke, zakonski členi in primerjave na tej strani temeljijo na uradnih dokumentih in neodvisnih analizah.</p>
+        </div>
+        <div class="sources-grid">
+          <div class="source-group">
+            <h3>Slovenska zakonodaja in institucije</h3>
+            <ul>
+              <li><a href="ziurs-2026.pdf" target="_blank" rel="noopener"><strong>Uradno besedilo ZIURS (PDF, 23 str.)</strong></a> — Državni zbor RS, 11. 5. 2026, EPA 15-X</li>
+              <li><a href="https://www.fs-rs.si" target="_blank" rel="noopener">Fiskalni svet RS</a> — statična ocena javnofinančnih posledic ZIURS (1.195 mio €)</li>
+              <li><a href="https://www.dz-rs.si" target="_blank" rel="noopener">Državni zbor RS</a> &amp; <a href="https://www.dvk-rs.si" target="_blank" rel="noopener">Državna volilna komisija (DVK)</a> — razpis referenduma 6. 12. 2026</li>
+              <li><a href="https://www.us-rs.si" target="_blank" rel="noopener">Ustavno sodišče RS</a> — odločbi <em>U-I-79/25</em> (ZZDej-N) in <em>U-I-106/26</em> (dopustnost referenduma)</li>
+              <li><a href="https://pisrs.si" target="_blank" rel="noopener">PISRS</a> — veljavna besedila ZDoh-2, ZPZR, ZPSV, ZPIZ-2, ZDOsk-1, ZDR-1, ZDDV-1, ZZDej, ZZVZZ, ZGos-1, ZUTD</li>
+              <li><a href="https://www.fu.gov.si" target="_blank" rel="noopener">FURS</a> — dohodninska lestvica 2026, olajšave in pravila za normirance</li>
+              <li><a href="https://www.stat.si" target="_blank" rel="noopener">SURS</a>, <a href="https://www.zpiz.si" target="_blank" rel="noopener">ZPIZ</a> in <a href="https://www.zzzs.si" target="_blank" rel="noopener">ZZZS</a> — plače 2026, pokojninske osnove, prejemniki 39.a člena in blagajna DO</li>
+            </ul>
+          </div>
+          <div class="source-group">
+            <h3>Mednarodne empirične študije in centralne banke</h3>
+            <ul>
+              <li><a href="https://www.statistik.at" target="_blank" rel="noopener">Statistik Austria</a> &amp; <a href="https://www.wifo.ac.at" target="_blank" rel="noopener">WIFO</a> — učinki znižanja DDV na 4,9 % v Avstriji (julij–oktober 2026)</li>
+              <li><a href="https://www.hnb.hr" target="_blank" rel="noopener">Hrvatska narodna banka (HNB)</a> — prenos znižanja DDV na osnovna živila na Hrvaškem</li>
+              <li><a href="https://www.bde.es" target="_blank" rel="noopener">Banco de España</a> &amp; <a href="https://www.esade.edu" target="_blank" rel="noopener">EsadeEcPol</a> — prenos in distribucija španskega znižanja DDV na hrano</li>
+              <li><a href="https://www.bportugal.pt" target="_blank" rel="noopener">Banco de Portugal</a> — empirična analiza portugalskega ukrepa <em>IVA Zero</em></li>
+              <li><a href="https://www.oecd.org" target="_blank" rel="noopener">OECD</a> — <em>Taxing Wages</em> (davčni klin) in <em>Health at a Glance</em></li>
+              <li><a href="https://eurohealthobservatory.who.int" target="_blank" rel="noopener">WHO European Observatory</a> — primerjava dvojne prakse zdravnikov v Evropi</li>
+              <li><a href="https://www.oesterreich.gv.at" target="_blank" rel="noopener">oesterreich.gv.at</a> — avstrijska <em>Höchstbeitragsgrundlage</em> (6.930 €) in pravila DDV 2026</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -377,11 +415,11 @@
       <div>
         <strong>Referendum ZIURS (6. 12. 2026) — Neodvisna razlaga</strong>
         <p class="footer-note">
-          Viri: uradno besedilo ZIURS (DZ RS, 11. 5. 2026, EPA 15-X), ocene Fiskalnega sveta RS in Ministrstva za finance, SURS, ZPIZ, ZZZS, odločbi Ustavnega sodišča RS (U-I-79/25 in U-I-106/26), Statistik Austria, WIFO, Banco de España, Banco de Portugal, HNB, OECD in WHO.
+          Projekt je namenjen preglednemu, nepristranskemu informiranju volivcev. Vsi izračuni temeljijo na uradnih parametrih za leto 2026 in so informativne narave.
         </p>
       </div>
       <div class="footer-meta">
-        <span>Izračuni so informativni (parametri 2026).</span>
+        <a href="#viri" style="color:#93c5fd;text-decoration:none">Viri in uradni PDF ↑</a>
       </div>
     </div>
   </footer>
