@@ -118,7 +118,6 @@
       <header class="ziurs-chat-header">
         <div>
           <strong>Asistent ZIURS</strong>
-          <span class="ziurs-chat-sub">Nevtralni odgovori · baza 2026</span>
         </div>
         <button type="button" class="ziurs-chat-close" id="chatClose" aria-label="Zapri klepet">✕</button>
       </header>
