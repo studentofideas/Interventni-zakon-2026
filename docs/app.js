@@ -95,7 +95,6 @@ function renderSalary() {
   const now = calcPayslip(b, null);
   const ziurs = calcPayslip(b, 7500);
   const ol20 = calcPayslip(b, null, 462.66 * 1.2);
-  const ol50 = calcPayslip(b, null, 462.66 * 1.5);
 
   const dNeto = ziurs.neto - now.neto;
   const dEmp = now.bruto2 - ziurs.bruto2;
@@ -104,7 +103,6 @@ function renderSalary() {
   const dState = dSoc - dDoh;
 
   const dOl20 = ol20.neto - now.neto;
-  const dOl50 = ol50.neto - now.neto;
 
   const isAbove = b > 7500;
 
@@ -138,20 +136,28 @@ function renderSalary() {
       }
     </div>
     <div class="alt-compare-box">
-      <h4>Alternativa za vašo plačo (${fmtEur(b)} bruto): Dvig splošne olajšave namesto kapice</h4>
-      <div class="flow-row">
-        <span>Socialna kapica ZIURS (265 mio € · le zgornjih ~1,2 %)</span>
-        <strong>${isAbove ? '+' : ''}${fmtEurDec(dNeto)}/mes (${isAbove ? '+' : ''}${fmtEur(dNeto * 12)}/leto)</strong>
+      <h4>Alternativa za enak proračunski znesek (265 mio €) pri plači ${fmtEur(b)} bruto</h4>
+      <div class="alt-cards">
+        <div class="alt-card">
+          <span class="alt-card-title">Socialna kapica ZIURS</span>
+          <strong class="alt-card-num">${isAbove ? '+' : ''}${fmtEurDec(dNeto)}/mes</strong>
+          <span class="alt-card-sub">${isAbove ? '+' : ''}${fmtEur(dNeto * 12)}/leto · le zgornjih ~1,2 % zaposlenih</span>
+        </div>
+        <div class="alt-card alt-card-pro">
+          <span class="alt-card-title">+20 % splošna olajšava</span>
+          <strong class="alt-card-num">+${fmtEurDec(dOl20)}/mes</strong>
+          <span class="alt-card-sub">+${fmtEur(dOl20 * 12)}/leto · za vseh 100 % zaposlenih</span>
+        </div>
       </div>
-      <div class="flow-row">
-        <span>Za enakih 265 mio €: +20 % splošna olajšava (za VSE zaposlene)</span>
-        <strong style="color:var(--pro)">+${fmtEurDec(dOl20)}/mes (+${fmtEur(dOl20 * 12)}/leto)</strong>
+      <div class="alt-diffs">
+        <strong>4 ključne razlike:</strong>
+        <ul>
+          <li><strong>ZPIZ in ZZZS ostaneta nedotaknjena:</strong> Kapica prazni pokojninsko in zdravstveno blagajno; olajšava zniža le dohodnino.</li>
+          <li><strong>Kdo dobi korist:</strong> Pri olajšavi gre 100 % prihranka delavcu v neto plačo; pri kapici ~60 % prihranka prejme delodajalec (nižji Bruto II).</li>
+          <li><strong>Učinek na potrošnjo:</strong> Zaposleni z nižjimi in povprečnimi plačami dodaten neto dohodek takoj porabijo doma (večji povratni učinek prek DDV).</li>
+          <li><strong>Potreba po pokritju:</strong> Tudi dvig olajšave bi moral imeti nadomestni vir (npr. davek na investicijske nepremičnine), sicer ustvari proračunski primanjkljaj in zniža prihodke občin.</li>
+        </ul>
       </div>
-      <div class="flow-row">
-        <span>Primerjava: +50 % splošna olajšava (~650–700 mio € · za VSE)</span>
-        <span>+${fmtEurDec(dOl50)}/mes (+${fmtEur(dOl50 * 12)}/leto)</span>
-      </div>
-      <p class="alt-note">Pri dvigu splošne olajšave gre 100 % prihranka neposredno delavcu v neto plačo, <strong>ZPIZ in ZZZS pa ostaneta nedotaknjena</strong> (izpad nosi izključno dohodnina — proračun in občine, ki prav tako zahteva nadomestni vir).</p>
     </div>
   `;
 }
