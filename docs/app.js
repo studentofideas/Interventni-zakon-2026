@@ -502,8 +502,8 @@ function renderBudget(filter = 'vse') {
   const max = 265;
   const legendHtml = `
     <div class="budget-legend" aria-label="Legenda grafa">
-      <span class="legend-item"><span class="legend-dot socialne"></span>Socialne blagajne (ZPIZ, ZZZS, DO) — 735 mio €</span>
-      <span class="legend-item"><span class="legend-dot proracun"></span>Državni proračun in občine (davki) — 461 mio €</span>
+      <span class="legend-item"><span class="legend-dot socialne"></span>Socialne blagajne (ZPIZ, ZZZS, DO) — 735 mio € (61,5 %)</span>
+      <span class="legend-item"><span class="legend-dot proracun"></span>Državni proračun in občine (davki) — 461 mio € (38,5 %)</span>
     </div>
   `;
   budgetBars.innerHTML =
@@ -804,7 +804,7 @@ const measures = [
     title: '100 % pokojnina ob nadaljevanju dela',
     change: 'Namesto 40 % (3 leta) in 20 % pokojnine ob delu lahko starostni upokojenci prejemajo 100 % pokojnine poleg plače.',
     pro: 'Močna spodbuda, da izkušeni kadri ostanejo na trgu dela ob pomanjkanju delovne sile.',
-    con: '2. največji strošek v zakonu; velik del tega zneska gre tudi približno 25.000 ljudem, ki bi svoje delo opravljali tudi brez tega ukrepa, zato je učinek na novo zaposlenost manjši od celotnega stroška.',
+    con: '2. največji strošek v zakonu; velik del tega zneska gre tudi 24.440 osebam (podatek ZPIZ konec 2025), ki so že delale ob 40 % ali 20 % pokojnini, zato je učinek na novo zaposlenost manjši od celotnega stroška.',
     trap: 'Občasno delo upokojencev (ZUTD, 1.020 ur) ostaja nespremenjeno. Pri 100 % pokojnini ob rednem delu se izplačilo ustavi pri bolniški nad 30 dni, ni 3 % letnega bonusa in ne pripada zagotovljena pokojnina.',
     details: [
       '<strong>Kdo je upravičen in kaj je razlika z občasnim delom (1.020 ur):</strong> Občasno delo upokojencev po ZUTD (do 1.020 ur/leto) ostaja povsem enako. Novost ZIURS je, da se lahko <em>starostni</em> upokojenec (brez dodane dobe) ponovno redno zaposli za polni delovni čas ali odpre s.p. brez omejitve ur in zaslužka ter ohrani 100 % pokojnine.',
@@ -846,7 +846,7 @@ const measures = [
     title: 'Trajni 5 % DDV na osnovna živila in repromaterial',
     change: 'Znižanje DDV z 9,5 % na 5 % za moko, kruh, testenine, meso, mleko, jogurt, sir, maslo, jajca, sadje, zelenjavo, olje, sladkor, semena in gnojila.',
     pro: 'Znižuje ceno osnovne košarice (~8–16 €/mes) in pomaga kmetom pri nakupu semen ter gnojil.',
-    con: 'Drago in slabo ciljan ukrep (~50 % koristi premožnejšim); za razliko od Avstrije in Slovaške ni protifinanciran.',
+    con: 'Drago in slabo ciljan ukrep (~50 % oz. ~80 mio € od 159 mio € koristi premožnejšim); za razliko od Avstrije in Slovaške ni protifinanciran.',
     trap: '58. člen izključuje vse predelane/mešane izdelke (salame, sadni jogurti); ni nobenega zakonskega nadzora marž.',
     details: [
       '<strong>Matematika na blagajni:</strong> Znižanje DDV z 9,5 % na 5 % pomeni največ <strong>4,11 %</strong> nižjo ceno na polici (ob 100 % prenosu). Za družino, ki za izdelke s seznama porabi 300 € na mesec, je to največ 12,30 €/mes.',
@@ -994,7 +994,7 @@ const intlCases = [
   {
     country: 'Avstrija, UK vs. Norveška',
     title: 'Dvojna praksa zdravnikov in čakalne vrste',
-    text: 'V Avstriji (dovoljena dvojna praksa) ima že ~39 % ljudi dodatno zasebno zavarovanje za preskakovanje vrst. Norveška ohranja krajše javne vrste s strogimi omejitvami in zelo visokimi javnimi plačami zdravnikov.',
+    text: 'V Avstriji (dovoljena dvojna praksa) ima že ~39 % prebivalcev (~3,5 mio od 9,1 mio) dodatno zasebno zavarovanje za preskakovanje vrst. Norveška ohranja krajše javne vrste s strogimi omejitvami in zelo visokimi javnimi plačami zdravnikov.',
     lesson: 'Nauk: Sama sprostitev dvojne prakse brez močne javne blagajne in nadzora vodi v dvotirno zdravstvo.',
   },
   {
